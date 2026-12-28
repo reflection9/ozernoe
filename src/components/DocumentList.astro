@@ -1,0 +1,44 @@
+---
+import { formatDate } from '../content/dates';
+import type { ListedDocument } from '../content/documents';
+import Icon from './Icon.astro';
+
+interface Props {
+  items: ListedDocument[];
+  showMeetingType?: boolean;
+}
+
+const { items, showMeetingType = false } = Astro.props;
+---
+<ul class="plain-list documents">
+  {items.map(({ title, href, extension, day, year, type }) => (
+    <li>
+      <a href={href} download>
+        <span class="icon-box"><Icon name="file" /></span>
+        <span class="file-info">
+          <strong>{title}</strong>
+          <span class="muted metadata">
+            {showMeetingType && type && <span>{type}</span>}
+            {day ? <time datetime={day}>{formatDate(day)}</time> : year && !showMeetingType && <span>{year} г.</span>}
+            <span>{extension}</span>
+          </span>
+        </span>
+        <span class="download">Скачать</span>
+      </a>
+    </li>
+  ))}
+</ul>
+<style>
+  .documents { margin-top: .9rem; }
+  li { border-top: 1px solid var(--line); }
+  a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .45rem .75rem; align-items: center; padding: .8rem 0; text-decoration: none; }
+  a:hover strong, a:focus-visible strong { text-decoration: underline; }
+  li:last-child a { padding-bottom: 0; }
+  strong { display: block; overflow-wrap: anywhere; }
+  .metadata { display: flex; flex-wrap: wrap; gap: .15rem .75rem; font-size: .9rem; }
+  .download { font-size: .9rem; font-weight: 650; text-decoration: underline; }
+  @media (max-width: 430px) {
+    a { grid-template-columns: auto minmax(0, 1fr); align-items: start; }
+    .download { grid-column: 2; }
+  }
+</style>

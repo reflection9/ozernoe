@@ -10,7 +10,10 @@ export function imagePath(value?: string) {
   const path = value?.trim();
   if (!path) return;
   if (/^https:\/\//i.test(path)) return path;
+  return publicFilePath(path);
+}
 
+export function publicFilePath(path: string) {
   const segments = path.replace(/^\/+/, '').split('/');
   if (segments.some((part) => !part || part === '.' || part === '..' || part.includes('\\'))) return;
   const encoded = segments.map(encodeURIComponent).join('/');

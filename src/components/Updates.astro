@@ -1,5 +1,6 @@
 ---
 import type { Publication } from '../content';
+import { dateKey, formatDate } from '../content/dates';
 import { imagePath } from '../site';
 import Icon from './Icon.astro';
 
@@ -7,25 +8,23 @@ interface Props {
   title: string;
   empty: string;
   items: Publication[];
-  icon: 'bell' | 'news';
 }
 
-const { title, empty, items, icon } = Astro.props;
-const orderedItems = [...items]
-  .sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''))
-  .map((item) => ({ ...item, photo: imagePath(item.image) }));
-const dateFormat = new Intl.DateTimeFormat('ru-RU', { dateStyle: 'long', timeZone: 'UTC' });
+const { title, empty, items } = Astro.props;
+const orderedItems = items
+  .map((item) => ({ ...item, day: dateKey(item.date), photo: imagePath(item.image) }))
+  .sort((a, b) => b.day.localeCompare(a.day));
 ---
-<section class:list={['panel', { important: icon === 'bell' }]} aria-labelledby={`updates-${icon}`}>
+<section class="panel important" aria-labelledby="updates-bell">
   <div class="updates-heading">
-    <span class="icon-box"><Icon name={icon} /></span>
-    <h3 id={`updates-${icon}`}>{title}</h3>
+    <span class="icon-box"><Icon name="bell" /></span>
+    <h3 id="updates-bell">{title}</h3>
   </div>
   {orderedItems.length ? (
     <ul class="plain-list publications">
-      {orderedItems.map(({ title, date, text, photo, alt }) => (
+      {orderedItems.map(({ title, day, text, photo, alt }) => (
         <li>
-          {date && Number.isFinite(Date.parse(date)) && <time datetime={date}>{dateFormat.format(new Date(date))}</time>}
+          {day && <time datetime={day}>{formatDate(day)}</time>}
           <h4>{title}</h4>
           <p>{text}</p>
           {photo && <img class="publication-photo" src={photo} alt={alt ?? ''} loading="lazy" decoding="async" />}

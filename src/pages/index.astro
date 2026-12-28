@@ -1,8 +1,10 @@
 ---
 import ContactInfo from '../components/ContactInfo.astro';
 import Icon from '../components/Icon.astro';
+import NewsList from '../components/NewsList.astro';
 import Updates from '../components/Updates.astro';
 import { gallery, home, organization, updates } from '../content';
+import { news } from '../content/news';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { imagePath, sitePath } from '../site';
 import '../styles/home.css';
@@ -44,9 +46,16 @@ const photos = gallery.photos.flatMap(({ image, ...photo }) => {
 
     <section class="home-section" id="updates" aria-labelledby="updates-title">
       <h2 class="display-title" id="updates-title">{home.updates.label}</h2>
-      <div class="split-grid">
-        <Updates {...home.updates.announcements} items={updates.announcements} icon="bell" />
-        <Updates {...home.updates.news} items={updates.news} icon="news" />
+      <div class="split-grid updates-grid">
+        <Updates {...home.updates.announcements} items={updates.announcements} />
+        <section class="panel" aria-labelledby="latest-news">
+          <div class="news-heading">
+            <span class="icon-box"><Icon name="news" /></span>
+            <h3 id="latest-news">{home.updates.news.title}</h3>
+          </div>
+          {news.length ? <NewsList items={news.slice(0, 3)} heading="h4" /> : <p class="muted news-empty">{home.updates.news.empty}</p>}
+          <a class="text-link news-archive-link" href={sitePath('news/')}>Все новости <Icon name="arrow" size={18} /></a>
+        </section>
       </div>
     </section>
 
@@ -114,3 +123,9 @@ const photos = gallery.photos.flatMap(({ image, ...photo }) => {
     </section>
   </div>
 </SiteLayout>
+<style>
+  .updates-grid { align-items: start; }
+  .news-heading { display: flex; align-items: center; gap: .75rem; }
+  .news-heading h3 { font-size: clamp(1.09rem, 3vw, 1.32rem); }
+  .news-empty, .news-archive-link { margin-top: .9rem; }
+</style>
