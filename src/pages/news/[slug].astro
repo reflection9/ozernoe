@@ -1,0 +1,32 @@
+---
+import type { InferGetStaticPropsType } from 'astro';
+import { formatDate } from '../../content/dates';
+import { news, newsPreview } from '../../content/news';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { imagePath, sitePath } from '../../site';
+
+export function getStaticPaths() {
+  return news.map((entry) => ({ params: { slug: entry.slug }, props: { entry } }));
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { entry } = Astro.props;
+const photo = imagePath(entry.image);
+---
+<SiteLayout title={entry.title} description={newsPreview(entry.text)}>
+  <div class="shell inner-page">
+    <a class="back-link" href={sitePath('news/')}>← Все новости</a>
+    <article>
+      {entry.day && <time datetime={entry.day}>{formatDate(entry.day)}</time>}
+      <h1 class="display-title">{entry.title}</h1>
+      {photo && <img src={photo} alt={entry.alt ?? ''} />}
+      <div class="article-text">{entry.text}</div>
+    </article>
+  </div>
+</SiteLayout>
+<style>
+  article { max-width: 52rem; }
+  time { display: block; margin-bottom: .4rem; color: var(--muted); }
+  img { max-height: 36rem; width: auto; height: auto; border-radius: var(--radius); margin-top: 1.35rem; }
+  .article-text { margin-top: 1.35rem; font-size: 1.125rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+</style>

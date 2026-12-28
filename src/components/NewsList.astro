@@ -1,0 +1,39 @@
+---
+import { formatDate } from '../content/dates';
+import { newsPreview, type NewsEntry } from '../content/news';
+import { imagePath, sitePath } from '../site';
+
+interface Props {
+  items: NewsEntry[];
+  heading?: 'h2' | 'h4';
+}
+
+const { items, heading: Heading = 'h2' } = Astro.props;
+---
+<ul class:list={['plain-list', 'news-list', { archive: Heading === 'h2' }]}>
+  {items.map(({ slug, title, day, text, image, alt }) => {
+    const photo = imagePath(image);
+    return (
+      <li class:list={['news-item', { 'with-photo': photo }]}>
+        {photo && <img src={photo} alt={alt ?? ''} width="120" height="90" loading="lazy" decoding="async" />}
+        <div>
+          {day && <time datetime={day}>{formatDate(day)}</time>}
+          <Heading><a href={sitePath('news/' + slug + '/')}>{title}</a></Heading>
+          <p>{newsPreview(text)}</p>
+        </div>
+      </li>
+    );
+  })}
+</ul>
+<style>
+  .news-item { padding-block: .95rem; border-top: 1px solid var(--line); }
+  .news-item:first-child { margin-top: .9rem; }
+  .news-item:last-child { padding-bottom: 0; }
+  .with-photo { display: grid; grid-template-columns: clamp(4rem, 8vw, 7.5rem) minmax(0, 1fr); gap: .85rem; }
+  img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: .45rem; }
+  h2, h4 { font-size: 1.075rem; line-height: 1.35; }
+  time { display: block; margin-bottom: .2rem; color: var(--muted); font-size: .875rem; }
+  p { margin-top: .35rem; color: var(--muted); overflow-wrap: anywhere; }
+  .archive { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); gap: var(--gap); }
+  .archive .news-item { margin: 0; padding: 1.25rem; border: 1px solid var(--line); background: var(--paper); border-radius: var(--radius); }
+</style>

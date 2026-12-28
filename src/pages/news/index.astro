@@ -1,0 +1,19 @@
+---
+import NewsList from '../../components/NewsList.astro';
+import { home } from '../../content';
+import { news } from '../../content/news';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { sitePath } from '../../site';
+---
+<SiteLayout title="Все новости" description="Архив новостей товарищества.">
+  <div class="shell inner-page">
+    <a class="back-link" href={sitePath('#updates')}>← Главная</a>
+    <h1 class="display-title">Все новости</h1>
+    <div class="archive-content">
+      {news.length ? <NewsList items={news} /> : <p class="panel muted">{home.updates.news.empty}</p>}
+    </div>
+  </div>
+</SiteLayout>
+<style>
+  .archive-content { margin-top: 1.5rem; }
+</style>

@@ -1,6 +1,8 @@
 ---
 import type { InferGetStaticPropsType } from 'astro';
+import DocumentList from '../components/DocumentList.astro';
 import { sections } from '../content';
+import { documents, meetingsByYear } from '../content/documents';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { sitePath } from '../site';
 
@@ -14,6 +16,7 @@ export function getStaticPaths() {
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const { content } = Astro.props;
 const payments = Astro.params.section === 'payments';
+const meetings = Astro.params.section === 'meetings';
 ---
 <SiteLayout title={content.title} description={content.description}>
   <div class="shell inner-page">
@@ -21,19 +24,27 @@ const payments = Astro.params.section === 'payments';
     <h1 class="display-title">{content.title}</h1>
     <p class="page-description">{content.description}</p>
     <div class="section-stack">
-      {content.groups.map(({ title, description, empty }, index) => (
-        <section class="panel" aria-labelledby={`group-${index}`}>
-          <h2 id={`group-${index}`}>{title}</h2>
-          {description && <p>{description}</p>}
-          {empty && <p class="muted">{empty}</p>}
-          {payments && index === 0 && (
-            <ul class="payment-links">
-              <li><a href={sitePath('#rates')}>Расценки и взносы</a></li>
-              <li><a href={sitePath('contacts/#details')}>Контакты и реквизиты</a></li>
-            </ul>
-          )}
+      {meetings && meetingsByYear.size ? [...meetingsByYear].map(([year, items]) => (
+        <section class="panel" aria-labelledby={'year-' + (year ?? 'unknown')}>
+          <h2 id={'year-' + (year ?? 'unknown')}>{year ? year + ' год' : 'Год не указан'}</h2>
+          <DocumentList items={items} showMeetingType />
         </section>
-      ))}
+      )) : content.groups.map(({ title, description, empty, categories }, index) => {
+        const items = categories ? documents.filter((item) => categories.includes(item.category)) : [];
+        return (
+          <section class="panel" aria-labelledby={'group-' + index}>
+            <h2 id={'group-' + index}>{title}</h2>
+            {description && <p>{description}</p>}
+            {items.length > 0 ? <DocumentList items={items} /> : empty && <p class="muted">{empty}</p>}
+            {payments && index === 0 && (
+              <ul class="payment-links">
+                <li><a href={sitePath('#rates')}>Расценки и взносы</a></li>
+                <li><a href={sitePath('contacts/#details')}>Контакты и реквизиты</a></li>
+              </ul>
+            )}
+          </section>
+        );
+      })}
     </div>
   </div>
 </SiteLayout>

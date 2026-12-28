@@ -9,6 +9,12 @@ media:
     output: /images
     extensions: [jpg, jpeg, png, webp, avif, gif]
     rename: safe
+  - name: documents
+    label: Файлы документов
+    input: public/documents
+    output: /documents
+    extensions: [pdf, doc, docx]
+    rename: safe
 
 components:
   library-image:
@@ -22,6 +28,9 @@ components:
         collapsed: true
         summary: "{title}"
     fields:
+      - name: id
+        type: uuid
+        hidden: true
       - name: title
         label: Заголовок
         type: string
@@ -82,6 +91,59 @@ content:
           - name: caption
             label: Подпись под фотографией
             type: string
+
+  - name: documents
+    label: Документы и собрания
+    type: file
+    path: src/content/documents.json
+    operations: false
+    fields:
+      - name: items
+        label: Документы
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - name: title
+            label: Название документа
+            type: string
+            required: true
+          - name: category
+            label: Категория и место на сайте
+            type: select
+            required: true
+            options:
+              values:
+                - { value: regulations, label: "Внутренние документы → Положения и бланки" }
+                - { value: minutes, label: "Внутренние документы → Протоколы общих собраний (+ Собрания с 2023 г.)" }
+                - { value: audit, label: "Внутренние документы → Отчёты ревизионных комиссий (отчёт или акт)" }
+                - { value: charter, label: "Учредительные документы → Каталог документов" }
+                - { value: notice, label: "Собрания → Уведомление (в блоке года)" }
+                - { value: agenda, label: "Собрания → Повестка (в блоке года)" }
+                - { value: materials, label: "Собрания → Материалы (в блоке года)" }
+                - { value: ballot, label: "Бланк голосования → Положения и бланки (+ Собрания с 2023 г.)" }
+                - { value: decision, label: "Собрания → Решение (в блоке года)" }
+            description: >-
+              Во «Внутренних документах» протокол идёт в «Протоколы общих собраний», а бланк голосования — в «Положения и бланки».
+              С 2023 года оба также видны в «Собраниях» в блоке своего года. Для каждого файла достаточно одной записи.
+              Для материалов собрания укажите дату или год.
+          - name: date
+            label: Дата документа
+            description: Если точная дата известна, год будет взят из неё.
+            type: date
+          - name: year
+            label: Год
+            description: Заполните, если известен только год. Для собраний нужен год или точная дата.
+            type: number
+            options: { min: 1900, max: 9999 }
+          - name: file
+            label: Файл
+            type: file
+            required: true
+            options:
+              media: documents
 
   - name: home-background
     label: Фон главной

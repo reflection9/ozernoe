@@ -10,6 +10,7 @@ export type IconName =
   | 'shield' | 'trash' | 'trees' | 'video' | 'water';
 
 export interface Publication {
+  id?: string;
   title: string;
   date?: string;
   text: string;
@@ -25,7 +26,7 @@ interface Link {
 interface InfoSection {
   title: string;
   description: string;
-  groups: { title: string; description?: string; empty?: string }[];
+  groups: { title: string; description?: string; empty?: string; categories?: string[] }[];
 }
 
 const organizationContent: {
