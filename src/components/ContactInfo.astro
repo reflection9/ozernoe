@@ -1,0 +1,48 @@
+---
+import { organization } from '../content';
+import { emailHref, phoneHref } from '../site';
+
+interface Props {
+  heading?: 'h2' | 'h3';
+}
+const { heading: Heading = 'h2' } = Astro.props;
+---
+<div class="contact-grid">
+  <section class="panel" aria-labelledby="contact-methods">
+    <Heading id="contact-methods">Как связаться</Heading>
+    <dl class="facts">
+      <div><dt>Телефон</dt><dd><a href={phoneHref}>{organization.phone}</a></dd></div>
+      <div><dt>Электронная почта</dt><dd><a href={emailHref}>{organization.email}</a></dd></div>
+      <div><dt>Адрес</dt><dd>{organization.address}</dd></div>
+      {organization.hours.length > 0 && <div>
+        <dt>Режим работы</dt>
+        <dd>
+          <ul class="plain-list">
+            {organization.hours.map(({ days, time }) => <li>{days}, {time}</li>)}
+          </ul>
+        </dd>
+      </div>}
+    </dl>
+  </section>
+  <section class="panel details" id="details" aria-labelledby="details-title">
+    <Heading id="details-title">Реквизиты</Heading>
+    <dl class="facts">
+      <div><dt>Наименование</dt><dd>{organization.name}</dd></div>
+      <div><dt>ИНН</dt><dd>{organization.inn}</dd></div>
+      {organization.bankDetails.map(({ label, value }) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+    </dl>
+    {!organization.bankDetails.length && <p class="muted note">Банковские реквизиты можно уточнить в правлении.</p>}
+  </section>
+</div>
+<style>
+  .contact-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: var(--gap); }
+  h2, h3 { font-size: 1.375rem; }
+  .details { background: var(--tint); }
+  .facts { margin: 1.25rem 0 0; }
+  .facts div { padding: .75rem 0; border-top: 1px solid var(--line); }
+  .facts div:last-child { padding-bottom: 0; }
+  dt { color: var(--muted); font-size: .9rem; }
+  dd { margin: .15rem 0 0; overflow-wrap: anywhere; }
+  .note { margin-top: 1rem; }
+  @media (max-width: 650px) { .contact-grid { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,39 @@
+---
+import { organization } from '../content';
+import { phoneHref } from '../site';
+import Brand from './Brand.astro';
+import Icon from './Icon.astro';
+import Navigation from './Navigation.astro';
+---
+<header class="site-header">
+  <div class="shell masthead">
+    <Brand />
+    <p class="location"><Icon name="location" size={18} /> {organization.location}</p>
+    <a class="phone" href={phoneHref}><Icon name="phone" size={17} /> {organization.phone}</a>
+    <details class="mobile-menu">
+      <summary><Icon name="menu" size={20} /> <span>Меню</span></summary>
+      <div class="menu-panel"><Navigation /></div>
+    </details>
+  </div>
+  <div class="nav-bar">
+    <div class="shell"><Navigation /></div>
+  </div>
+</header>
+<style>
+  .site-header { background: var(--paper); color: var(--green); border-bottom: 1px solid var(--line); }
+  .masthead { display: flex; align-items: center; gap: 1.5rem; min-height: 5rem; }
+  .location, .phone { display: flex; align-items: center; gap: .55rem; margin: 0; }
+  .location { margin-left: auto; font-size: .925rem; color: var(--muted); }
+  .phone { font-weight: 700; white-space: nowrap; text-decoration: none; }
+  .phone:hover { text-decoration: underline; }
+  .nav-bar { border-top: 1px solid var(--line); }
+  .mobile-menu { display: none; }
+  @media (max-width: 850px) {
+    .masthead { justify-content: space-between; gap: .65rem; min-height: 4.65rem; }
+    .nav-bar, .location, .phone { display: none; }
+    .mobile-menu { display: block; }
+    summary { display: flex; align-items: center; justify-content: center; gap: .45rem; min-height: 2.75rem; padding: 0 .7rem; border: 1px solid var(--line); border-radius: .5rem; font-weight: 650; cursor: pointer; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    .menu-panel { position: absolute; z-index: 3; inset: auto var(--gutter); margin-top: .55rem; padding: .4rem; border: 1px solid var(--line); border-radius: .65rem; background: var(--paper); box-shadow: var(--shadow); }
+  }
+</style>

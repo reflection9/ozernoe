@@ -1,0 +1,26 @@
+---
+import { organization } from '../content';
+import { emailHref, phoneHref, sitePath } from '../site';
+import Brand from './Brand.astro';
+---
+<footer class="site-footer">
+  <div class="shell footer-grid">
+    <div><Brand /><p>{organization.location} · ИНН {organization.inn}</p></div>
+    <div class="footer-links">
+      <a href={phoneHref}>{organization.phone}</a>
+      <a href={emailHref}>{organization.email}</a>
+    </div>
+    <div class="footer-links">
+      <a href={sitePath('contacts/#details')}>Реквизиты</a>
+      {organization.socialLinks.map(({ title, url }) => <a href={url}>{title}</a>)}
+    </div>
+  </div>
+</footer>
+<style>
+  .site-footer { margin-top: auto; padding-block: 2rem; background: #19392a; color: #f5f6f0; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1.1fr auto; align-items: start; gap: 1.5rem 2rem; }
+  p { color: #d3ded3; margin-top: .65rem; font-size: .9375rem; }
+  .footer-links { display: grid; gap: .4rem; justify-items: start; padding-top: .5rem; overflow-wrap: anywhere; }
+  a { color: inherit; }
+  @media (max-width: 760px) { .footer-grid { grid-template-columns: 1fr; gap: .65rem; } }
+</style>

@@ -1,0 +1,14 @@
+---
+import ContactInfo from '../components/ContactInfo.astro';
+import { contactsPage } from '../content';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { sitePath } from '../site';
+---
+<SiteLayout {...contactsPage}>
+  <div class="shell inner-page">
+    <a class="back-link" href={sitePath()}>← Главная</a>
+    <h1 class="display-title">{contactsPage.title}</h1>
+    <p class="page-description">{contactsPage.description}</p>
+    <ContactInfo />
+  </div>
+</SiteLayout>

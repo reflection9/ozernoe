@@ -1,0 +1,24 @@
+---
+import { navigation, sitePath } from '../site';
+const currentPath = Astro.url.pathname.replace(/\/$/, '');
+---
+<nav aria-label="Основное меню">
+  <ul>
+    {navigation.map(({ title, path }) => {
+      const href = sitePath(path);
+      return <li><a href={href} aria-current={currentPath === href.replace(/\/$/, '') ? 'page' : undefined}>{title}</a></li>;
+    })}
+  </ul>
+</nav>
+<style>
+  ul { display: flex; flex-wrap: wrap; gap: 0 clamp(1.05rem, 3.1vw, 2.65rem); padding: 0; margin: 0; list-style: none; }
+  a { position: relative; display: flex; align-items: center; min-height: 3.25rem; color: var(--muted); font-weight: 650; font-size: .9375rem; text-decoration: none; }
+  a:hover, a[aria-current] { color: var(--green); }
+  a[aria-current]::after { content: ''; position: absolute; inset: auto 0 -1px; height: 3px; background: var(--green); border-radius: 2px 2px 0 0; }
+  @media (max-width: 850px) {
+    ul { flex-direction: column; }
+    a { padding-inline: .85rem; border-radius: .45rem; }
+    a:hover, a[aria-current] { background: var(--tint); }
+    a[aria-current]::after { content: none; }
+  }
+</style>

@@ -1,0 +1,164 @@
+settings:
+  content:
+    merge: true
+
+media:
+  - name: images
+    label: Медиатека
+    input: public/images
+    output: /images
+    extensions: [jpg, jpeg, png, webp, avif, gif]
+    rename: safe
+
+components:
+  library-image:
+    type: image
+    options:
+      media: images
+  publication:
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: "{title}"
+    fields:
+      - name: title
+        label: Заголовок
+        type: string
+        required: true
+      - name: date
+        label: Дата публикации
+        type: date
+      - name: text
+        label: Текст публикации
+        type: text
+        required: true
+      - name: image
+        label: Фотография
+        component: library-image
+      - name: alt
+        label: Описание фотографии
+        description: Кратко опишите, что видно на фотографии, если это важно для понимания записи.
+        type: string
+
+content:
+  - name: updates
+    label: Новости и объявления
+    type: file
+    path: src/content/updates.json
+    operations: false
+    fields:
+      - name: announcements
+        label: Важные объявления
+        component: publication
+      - name: news
+        label: Новости
+        component: publication
+
+  - name: gallery
+    label: Фотогалерея
+    type: file
+    path: src/content/gallery.json
+    operations: false
+    fields:
+      - name: photos
+        label: Фотографии
+        description: Удаление строки убирает фотографию с сайта. Файл остаётся в медиатеке.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{alt}"
+        fields:
+          - name: image
+            label: Фотография
+            component: library-image
+            required: true
+          - name: alt
+            label: Описание фотографии
+            description: Кратко опишите, что видно на снимке.
+            type: string
+            required: true
+          - name: caption
+            label: Подпись под фотографией
+            type: string
+
+  - name: home-background
+    label: Фон главной
+    type: file
+    path: src/content/home.json
+    operations: false
+    fields:
+      - name: hero
+        label: Приветственный блок
+        type: object
+        fields:
+          - name: background
+            label: Фон
+            type: object
+            fields:
+              - name: enabled
+                label: Показывать фоновое фото
+                type: boolean
+                default: false
+              - name: image
+                label: Фоновое фото
+                description: Если поле пустое или фото отключено, используется зелёный фон.
+                component: library-image
+
+  - name: contacts
+    label: Контакты и реквизиты
+    type: file
+    path: src/content/organization.json
+    operations: false
+    fields:
+      - name: name
+        label: Наименование товарищества
+        type: string
+        required: true
+      - name: location
+        label: Район и регион
+        type: string
+        required: true
+      - name: address
+        label: Полный адрес
+        type: string
+        required: true
+      - name: phone
+        label: Телефон
+        type: string
+        required: true
+      - name: email
+        label: Электронная почта
+        type: string
+        required: true
+      - name: hours
+        label: Часы работы
+        type: object
+        list: true
+        fields:
+          - name: days
+            label: Дни
+            type: string
+            required: true
+          - name: time
+            label: Время
+            type: string
+            required: true
+      - name: inn
+        label: ИНН
+        type: string
+        required: true
+      - name: bankDetails
+        label: Банковские реквизиты
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Название реквизита
+            type: string
+            required: true
+          - name: value
+            label: Значение
+            type: string
+            required: true

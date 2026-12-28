@@ -1,0 +1,46 @@
+---
+import type { InferGetStaticPropsType } from 'astro';
+import { sections } from '../content';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { sitePath } from '../site';
+
+export function getStaticPaths() {
+  return Object.entries(sections).map(([section, content]) => ({
+    params: { section },
+    props: { content },
+  }));
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { content } = Astro.props;
+const payments = Astro.params.section === 'payments';
+---
+<SiteLayout title={content.title} description={content.description}>
+  <div class="shell inner-page">
+    <a class="back-link" href={sitePath()}>← Главная</a>
+    <h1 class="display-title">{content.title}</h1>
+    <p class="page-description">{content.description}</p>
+    <div class="section-stack">
+      {content.groups.map(({ title, description, empty }, index) => (
+        <section class="panel" aria-labelledby={`group-${index}`}>
+          <h2 id={`group-${index}`}>{title}</h2>
+          {description && <p>{description}</p>}
+          {empty && <p class="muted">{empty}</p>}
+          {payments && index === 0 && (
+            <ul class="payment-links">
+              <li><a href={sitePath('#rates')}>Расценки и взносы</a></li>
+              <li><a href={sitePath('contacts/#details')}>Контакты и реквизиты</a></li>
+            </ul>
+          )}
+        </section>
+      ))}
+    </div>
+  </div>
+</SiteLayout>
+<style>
+  .section-stack { display: grid; gap: var(--gap); max-width: 52rem; }
+  h2 { font-size: 1.3rem; }
+  p + p { margin-top: .35rem; }
+  h2 + p { margin-top: .65rem; }
+  .payment-links { margin-block: .75rem 0; padding-inline-start: 1.2rem; }
+</style>
