@@ -1,16 +1,78 @@
 {
   "items": [
-    { "title": "Положение о ревизионной комиссии", "category": "regulations", "file": "/documents/audit-commission-rules.docx" },
-    { "title": "Положение о членских взносах", "category": "regulations", "file": "/documents/membership-fees-rules.doc" },
-    { "title": "Положение об электроснабжении", "category": "regulations", "file": "/documents/electricity-rules.docx" },
-    { "title": "Правила внутреннего распорядка", "category": "regulations", "file": "/documents/internal-rules.docx" },
-    { "title": "Шаблон доверенности на право голоса", "category": "regulations", "file": "/documents/voting-proxy-template.docx" },
-    { "title": "Акт ревизионной комиссии за период 2025–2026 годов", "category": "audit", "date": "2026-06-15", "file": "/documents/audit-act-2026.docx" },
-    { "title": "Протокол №21 общего собрания", "category": "minutes", "date": "2025-06-23", "file": "/documents/minutes-21.pdf" },
-    { "title": "Объявление о собрании 2026 года", "category": "notice", "year": 2026, "file": "/documents/meeting-notice-2026.docx" },
-    { "title": "Отчёт председателя за период с 1 мая 2025 по 30 апреля 2026 года", "category": "materials", "year": 2026, "file": "/documents/chair-report.docx" },
-    { "title": "Финансово-экономическое обоснование сметы и взносов", "category": "materials", "year": 2026, "file": "/documents/fees-estimate-justification.docx" },
-    { "title": "Проект устава 2026 года", "category": "materials", "year": 2026, "file": "/documents/draft-charter-2026.docx" },
-    { "title": "Бюллетень заочного голосования 2026 года", "category": "ballot", "year": 2026, "file": "/documents/meeting-absentee-ballot-2026.docx" }
+    {
+      "title": "Положение о ревизионной комиссии",
+      "category": "regulations",
+      "file": "/documents/audit-commission-rules.docx"
+    },
+    {
+      "title": "Положение о членских взносах",
+      "category": "regulations",
+      "file": "/documents/membership-fees-rules.doc"
+    },
+    {
+      "title": "Положение об электроснабжении",
+      "category": "regulations",
+      "file": "/documents/electricity-rules.docx"
+    },
+    {
+      "title": "Правила внутреннего распорядка",
+      "category": "regulations",
+      "file": "/documents/internal-rules.docx"
+    },
+    {
+      "title": "Шаблон доверенности на право голоса",
+      "category": "regulations",
+      "file": "/documents/voting-proxy-template.docx"
+    },
+    {
+      "title": "Акт ревизионной комиссии за период 2025–2026 годов",
+      "category": "audit",
+      "date": "2026-06-15",
+      "file": "/documents/audit-act-2026.docx"
+    },
+    {
+      "title": "Протокол №21 общего собрания",
+      "category": "minutes",
+      "date": "2025-06-23",
+      "file": "/documents/minutes-21.pdf"
+    },
+    {
+      "title": "Объявление о собрании 2026 года",
+      "category": "notice",
+      "year": 2026,
+      "file": "/documents/meeting-notice-2026.docx"
+    },
+    {
+      "title": "Отчёт председателя за период с 1 мая 2025 по 30 апреля 2026 года",
+      "category": "materials",
+      "year": 2026,
+      "file": "/documents/chair-report.docx"
+    },
+    {
+      "title": "Финансово-экономическое обоснование сметы и взносов",
+      "category": "materials",
+      "year": 2026,
+      "file": "/documents/fees-estimate-justification.docx"
+    },
+    {
+      "title": "Проект устава 2026 года",
+      "category": "materials",
+      "year": 2026,
+      "file": "/documents/draft-charter-2026.docx"
+    },
+    {
+      "title": "Бюллетень заочного голосования 2026 года",
+      "category": "ballot",
+      "year": 2026,
+      "file": "/documents/meeting-absentee-ballot-2026.docx"
+    },
+    {
+      "title": "Тестовый документ",
+      "category": "ballot",
+      "date": "",
+      "year": 2023,
+      "file": "/documents/1.docx"
+    }
   ]
 }
